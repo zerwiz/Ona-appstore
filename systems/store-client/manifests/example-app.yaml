@@ -1,0 +1,9 @@
+# ONA Appstore – example app manifest (local/dev mode)
+# See docs/LOCAL_DEV_STORE.md
+id: "ona.example.app"
+name: "Dev Terminal"
+version: "1.0.2"
+source: "https://github.com/example/terminal.git"
+build_system: "cargo"
+sandbox: true
+# optional: category, description, icon, desktop_file

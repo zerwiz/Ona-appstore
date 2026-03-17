@@ -1,0 +1,5 @@
+# ONA Appstore – services to spin up (used by main.sh / deploy)
+# services:
+#   api:        # FastAPI backend (products, ratings, auth)
+#   frontend:   # Store UI (Noble Orange theme)
+#   worker:     # Optional: background jobs (e.g. trust score sync)

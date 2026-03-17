@@ -1,0 +1,12 @@
+---
+description: Docs and scripts conventions
+globs: docs/**/*.md, scripts/**/*.sh, boot/**/*.sh
+alwaysApply: false
+---
+
+# Docs and scripts
+
+- **GitHub links:** Use `https://github.com/zerwiz/Ona-appstore` (repo), `.../Ona-appstore/issues`, `.../Ona-appstore/blob/main/...` for file links.
+- **Scripts:** All scripts in `scripts/` are run from repo root. Use `ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"` to resolve repo root. Make executable: `chmod +x scripts/*.sh`.
+- **Docs:** Keep PLANNING.md, ARCHITECTURE.md, API_MAP.md, CONTRIBUTING.md in sync when changing behaviour or APIs. Templates live in `docs/templates/`.
+- **Cloudflare Pages:** Static site in `public/`. Do not put build artifacts or sensitive paths under `public/`. `main` branch deploys to Cloudflare Pages (wrangler.toml: pages_build_output_dir = "public").

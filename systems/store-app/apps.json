@@ -1,0 +1,14 @@
+{
+  "apps": [
+    {
+      "id": "org.example.Ona",
+      "name": "Ona Editor",
+      "developer": "zerwiz",
+      "source_type": "github",
+      "source": "https://api.github.com/repos/zerwiz/Ona/releases/latest",
+      "repo": "zerwiz/Ona",
+      "format": "AppImage",
+      "icon": "https://raw.githubusercontent.com/zerwiz/Ona/main/icon.png"
+    }
+  ]
+}

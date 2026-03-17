@@ -1,0 +1,38 @@
+# Environment and secrets
+.env
+.env.local
+*.pem
+configs/*.local.*
+
+# Build and runtime
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+target/
+dist/
+build/
+*.tar.gz
+
+# Local DB and cache
+*.db
+*.sqlite
+.local/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+tmp/
+temp/
+
+# Script PID files
+scripts/.store-app.pid
+
+# Electron
+systems/store-electron/node_modules/
+systems/store-electron/dist/

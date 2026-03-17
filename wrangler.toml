@@ -1,0 +1,6 @@
+# ONA Appstore – Cloudflare Pages (static site)
+# https://developers.cloudflare.com/pages/configuration/build-configuration/
+# Connect this repo in Cloudflare Dashboard → Pages → Create project → Git; set Build output directory = public.
+
+name = "ona-appstore"
+pages_build_output_dir = "public"

@@ -1,0 +1,27 @@
+{
+  "name": "ona-appstore",
+  "version": "1.0.0",
+  "description": "ONA Appstore – desktop app that opens the web store UI",
+  "main": "main.js",
+  "author": "Zerwiz · WhyNot Productions",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "org.ona.appstore",
+    "productName": "ONA Appstore",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "public/**"],
+    "extraResources": [],
+    "linux": { "target": ["AppImage", "deb"] },
+    "mac": { "target": ["dmg"], "category": "public.app-category.utilities" },
+    "win": { "target": ["nsis"] }
+  }
+}

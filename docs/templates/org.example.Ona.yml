@@ -1,0 +1,18 @@
+# Flatpak manifest for Flathub / custom repo
+# Place in Flathub fork under a folder named after app-id (e.g. org.example.Ona/)
+app-id: org.example.Ona
+runtime: org.freedesktop.Platform
+runtime-version: '23.08'
+sdk: org.freedesktop.Sdk
+command: ona-executable
+modules:
+  - name: ona
+    buildsystem: simple
+    build-commands:
+      - install -D ona-executable /app/bin/ona-executable
+      - install -Dm644 org.example.Ona.desktop /app/share/applications/org.example.Ona.desktop
+      - install -Dm644 org.example.Ona.svg /app/share/icons/hicolor/scalable/apps/org.example.Ona.svg
+    sources:
+      - type: git
+        url: https://github.com/zerwiz/CodeP/Ona.git
+        branch: main

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.example.Ona</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Ona</name>
+  <summary>A short description of what Ona does</summary>
+  <description>
+    <p>A longer paragraph explaining the features of your project.</p>
+  </description>
+  <launchable type="desktop-id">org.example.Ona.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/user/Ona/main/screenshot.png</image>
+    </screenshot>
+  </screenshots>
+  <url type="homepage">https://github.com/zerwiz/CodeP/Ona</url>
+</component>

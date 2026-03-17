@@ -1,0 +1,14 @@
+---
+description: ONA Appstore project context and repo conventions
+alwaysApply: true
+---
+
+# ONA Appstore – Cursor rules
+
+- **Developer:** Zerwiz · [WhyNot Productions](https://whynotproductions.netlify.app/). Credit on landing page and in docs where appropriate.
+- **GitHub repo:** https://github.com/zerwiz/Ona-appstore (use this for clone URLs, issues, badges).
+- **Name:** ONA Appstore (or Ona-appstore for the repo name). Do not use "Nexus" for this project.
+- **Deploy:** The system runs in two ways: (1) **Cloudflare Pages** — `main` deploys `public/` (landing + store UI + admin); (2) **Download** — **Electron app** in `systems/store-electron/` opens the same web store UI in a window (npm start / npm run dist). Keep both paths working and documented.
+- **Structure:** Follow repo layout: `/boot`, `/systems` (store-app, store-api, store-client), `/docs`, `/scripts`, `/configs`, `/tests`. Keep documentation in `/docs` and update README/PLANNING when adding features.
+- **Design:** Noble Orange primary `#E95420`; Ubuntu 24.04 / GNOME 46 / libadwaita-inspired for UI and assets.
+- **License:** MIT. Contributions under same license (see CONTRIBUTING.md).

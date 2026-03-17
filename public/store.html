@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Store – ONA Appstore</title>
+  <style>
+    :root {
+      --noble-orange: #E95420;
+      --bg: #1a1a1a;
+      --card: #2d2d2d;
+      --text: #f0f0f0;
+      --muted: #888;
+      --border: #454545;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1rem 1.5rem;
+    }
+    header {
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    header h1 { font-size: 1.35rem; margin: 0; }
+    header a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    header a:hover { color: var(--noble-orange); }
+    .store-grid {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1rem;
+    }
+    .app-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border-left: 4px solid var(--noble-orange);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .app-card .info { flex: 1; min-width: 0; }
+    .app-card .name { font-weight: 600; margin-bottom: 0.25rem; }
+    .app-card .meta { font-size: 0.85rem; color: var(--muted); }
+    .app-card .btn {
+      display: inline-block;
+      background: var(--noble-orange);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .app-card .btn:hover { filter: brightness(1.1); }
+    .app-card .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      margin-left: 0.5rem;
+    }
+    .app-card .btn-secondary:hover { border-color: var(--noble-orange); color: var(--noble-orange); }
+    .loading, .error { text-align: center; color: var(--muted); padding: 2rem; }
+    .error { color: #e57373; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ONA Appstore</h1>
+    <a href="index.html">← Back to home</a>
+  </header>
+  <div id="storeRoot" class="store-grid">
+    <p class="loading">Loading apps…</p>
+  </div>
+
+  <script>
+    (function() {
+      var STORAGE_KEY = 'onaStoreSettings';
+      var DEFAULT_CATALOG = 'https://raw.githubusercontent.com/zerwiz/Ona-appstore/main/systems/store-app/apps.json';
+
+      function getCatalogUrl() {
+        try {
+          var s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          if (s.catalogUrl) return s.catalogUrl;
+        } catch (_) {}
+        return DEFAULT_CATALOG;
+      }
+
+      function renderApps(apps) {
+        var root = document.getElementById('storeRoot');
+        if (!apps || apps.length === 0) {
+          root.innerHTML = '<p class="loading">No apps in the catalog yet.</p>';
+          return;
+        }
+        root.innerHTML = apps.map(function(app) {
+          var repo = app.repo || app.id;
+          var repoUrl = 'https://github.com/' + repo;
+          var releasesUrl = repoUrl + '/releases';
+          return (
+            '<div class="app-card">' +
+              '<div class="info">' +
+                '<div class="name">' + (app.name || app.id) + '</div>' +
+                '<div class="meta">' + (app.developer ? app.developer + ' · ' : '') + repo + (app.format ? ' · ' + app.format : '') + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<a href="' + releasesUrl + '" class="btn" target="_blank" rel="noopener">Get</a>' +
+                '<a href="' + repoUrl + '" class="btn btn-secondary" target="_blank" rel="noopener">Repo</a>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function showError(msg) {
+        document.getElementById('storeRoot').innerHTML = '<p class="error">' + msg + '</p>';
+      }
+
+      var url = getCatalogUrl();
+      fetch(url)
+        .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('Failed to load catalog')); })
+        .then(function(data) { renderApps(data.apps || data); })
+        .catch(function() { showError('Could not load app catalog. Check the catalog URL in Admin.'); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Ona
+Comment=Project description for Ona
+Exec=ona-executable
+Icon=org.example.Ona
+Terminal=false
+Type=Application
+Categories=Development;IDE;
+Keywords=code;editor;ona;
+StartupNotify=true

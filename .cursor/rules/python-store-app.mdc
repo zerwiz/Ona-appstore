@@ -1,0 +1,14 @@
+---
+description: Python store-app (GTK4) conventions
+globs: systems/store-app/**/*.py
+alwaysApply: false
+---
+
+# Store app (Python / GTK4)
+
+- **Location:** `systems/store-app/`. Entry point: `main.py`.
+- **Dependencies:** `requirements.txt` (e.g. `requests`). System: `python3-gi`, `gir1.2-gtk-4-0`, `gir1.2-adw-1`.
+- **GTK4:** Use `Gtk.ListBox` margin methods: `set_margin_start`, `set_margin_end`, `set_margin_top`, `set_margin_bottom` (no `set_margin_all`).
+- **Paths:** DB under `~/.config/ona-store/ona_store.db`; apps from catalog `apps.json` (local or `APPS_JSON_URL`). Install to `~/Applications/`, desktop entries to `~/.local/share/applications/`.
+- **Threading:** Run blocking install/network in a thread; use `GLib.idle_add()` to update UI from main thread.
+- **Imports:** `store_db`, `installer`, `updater` live next to `main.py`; run from `systems/store-app` so cwd is correct.

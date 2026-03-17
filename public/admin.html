@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin – ONA Appstore</title>
+  <style>
+    :root {
+      --noble-orange: #E95420;
+      --bg: #1a1a1a;
+      --card: #2d2d2d;
+      --text: #f0f0f0;
+      --muted: #888;
+      --input-bg: #252525;
+      --border: #454545;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--noble-orange);
+    }
+    label { display: block; margin-bottom: 0.25rem; font-size: 0.9rem; color: var(--muted); }
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 1rem;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    input:focus { outline: none; border-color: var(--noble-orange); }
+    .btn {
+      display: inline-block;
+      background: var(--noble-orange);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn-secondary { background: var(--card); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #353535; }
+    .error { color: #e57373; font-size: 0.9rem; margin-top: 0.5rem; }
+    .flex { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .mt { margin-top: 1rem; }
+    a { color: var(--noble-orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    #settingsPanel { display: none; }
+    #loginPanel { display: block; }
+    body.logged-in #loginPanel { display: none; }
+    body.logged-in #settingsPanel { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Admin</h1>
+    <p class="sub">ONA Appstore settings</p>
+
+    <div id="loginPanel" class="card">
+      <form id="loginForm">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Admin password" autocomplete="current-password" required />
+        <p id="loginError" class="error" style="display:none;"></p>
+        <button type="submit" class="btn">Log in</button>
+      </form>
+    </div>
+
+    <div id="settingsPanel" class="card">
+      <form id="settingsForm">
+        <label for="storeName">Store name</label>
+        <input type="text" id="storeName" name="storeName" placeholder="ONA Appstore" />
+        <label for="tagline">Tagline</label>
+        <input type="text" id="tagline" name="tagline" placeholder="Sovereign, local-first app store for Linux" />
+        <label for="catalogUrl">Catalog URL (apps.json)</label>
+        <input type="url" id="catalogUrl" name="catalogUrl" placeholder="https://github.com/zerwiz/Ona-appstore/raw/main/systems/store-app/apps.json" />
+        <label for="githubUrl">GitHub / contact URL</label>
+        <input type="url" id="githubUrl" name="githubUrl" placeholder="https://github.com/zerwiz/Ona-appstore" />
+        <div class="flex mt">
+          <button type="submit" class="btn">Save settings</button>
+          <button type="button" id="logoutBtn" class="btn btn-secondary">Log out</button>
+        </div>
+      </form>
+      <p class="sub mt" style="margin-bottom:0;">Settings are saved in this browser and used by the landing page. The store app can use the catalog URL when configured.</p>
+    </div>
+
+    <p class="sub mt"><a href="index.html">← Back to site</a> · By <a href="https://whynotproductions.netlify.app/" target="_blank" rel="noopener">Zerwiz · WhyNot Productions</a></p>
+  </div>
+
+  <script>
+    (function() {
+      // Change this in production or use a backend for real auth
+      var ADMIN_PASSWORD = 'ona-admin';
+      var STORAGE_KEY = 'onaStoreSettings';
+      var AUTH_KEY = 'onaAdminAuth';
+
+      var loginForm = document.getElementById('loginForm');
+      var loginError = document.getElementById('loginError');
+      var settingsForm = document.getElementById('settingsForm');
+      var logoutBtn = document.getElementById('logoutBtn');
+
+      function checkAuth() {
+        if (sessionStorage.getItem(AUTH_KEY) === '1') {
+          document.body.classList.add('logged-in');
+          loadSettings();
+        }
+      }
+
+      function loadSettings() {
+        try {
+          var s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          document.getElementById('storeName').value = s.storeName || '';
+          document.getElementById('tagline').value = s.tagline || '';
+          document.getElementById('catalogUrl').value = s.catalogUrl || '';
+          document.getElementById('githubUrl').value = s.githubUrl || '';
+        } catch (_) {}
+      }
+
+      function saveSettings() {
+        var s = {
+          storeName: document.getElementById('storeName').value.trim(),
+          tagline: document.getElementById('tagline').value.trim(),
+          catalogUrl: document.getElementById('catalogUrl').value.trim(),
+          githubUrl: document.getElementById('githubUrl').value.trim()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      }
+
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var pwd = document.getElementById('password').value;
+        if (pwd === ADMIN_PASSWORD) {
+          sessionStorage.setItem(AUTH_KEY, '1');
+          document.body.classList.add('logged-in');
+          loadSettings();
+          loginError.style.display = 'none';
+        } else {
+          loginError.textContent = 'Wrong password.';
+          loginError.style.display = 'block';
+        }
+      });
+
+      settingsForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        saveSettings();
+        alert('Settings saved. The landing page will use them on next load.');
+      });
+
+      logoutBtn.addEventListener('click', function() {
+        sessionStorage.removeItem(AUTH_KEY);
+        document.body.classList.remove('logged-in');
+        document.getElementById('password').value = '';
+      });
+
+      checkAuth();
+    })();
+  </script>
+</body>
+</html>
